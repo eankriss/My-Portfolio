@@ -43,11 +43,27 @@
     "title": "What Projects Have I Done?",
     "items": [
       {
+        "title": "Crack Windshield Repair & Window Tinting",
+        "image": "/assets/images/uploads/Crackwindshield Repair.webp",
+        "url": "https://crackwindshieldrepairandwindowtinting.com/",
+        "tags": [
+          "WordPress | Elementor | Custom Plugins Addons | ACF"
+        ]
+      },
+      {
         "title": "Platinum Touch Industries",
         "image": "/assets/images/uploads/PTI.webp",
         "url": "https://pti-llc.net/",
         "tags": [
           "WordPress | CMS | Elementor | ACF"
+        ]
+      },
+      {
+        "title": "Chemrez Technologies",
+        "image": "/assets/images/uploads/Chemrez Crop Science.webp",
+        "url": "https://www.chemrez.com/",
+        "tags": [
+          "Webflow | GSAP | CMS"
         ]
       },
       {
@@ -59,17 +75,25 @@
         ]
       },
       {
-        "title": "Jeff Javierto",
-        "image": "/assets/images/uploads/Jeff Javierto.webp",
-        "url": "https://jeffjavierto.com/",
+        "title": "Liquimech",
+        "image": "/assets/images/uploads/Liquimech.webp",
+        "url": "https://liquimech.com.au/",
         "tags": [
-          "WordPress | CMS | Elementor"
+          "WordPress | CMS | Elementor | Anywhere Elementor | ACF"
         ]
       },
       {
         "title": "Savers Group Holdings Inc.",
         "image": "/assets/images/uploads/Savers.webp",
         "url": "https://saversgroupholdings.com/",
+        "tags": [
+          "WordPress | CMS | Elementor"
+        ]
+      },
+      {
+        "title": "Jeff Javierto",
+        "image": "/assets/images/uploads/Jeff Javierto.webp",
+        "url": "https://jeffjavierto.com/",
         "tags": [
           "WordPress | CMS | Elementor"
         ]
