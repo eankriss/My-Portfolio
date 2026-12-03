@@ -134,7 +134,7 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: slug, label: URL slug, widget: string,
-                  hint: "Lowercase, dashes instead of spaces — it becomes post.html?slug=your-slug. Don't change it once shared." }
+                  hint: "Lowercase, dashes instead of spaces — the post's address becomes /blog/your-slug. Don't change it once shared." }
               - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, format: "YYYY-MM-DD" }
               - { name: published, label: Published, widget: boolean, default: true,
                   hint: "Turn off to keep the post out of the site while you work on it." }
