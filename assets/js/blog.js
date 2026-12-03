@@ -3,8 +3,8 @@
 /**
  * Drives the two blog pages:
  *
- *   blog.html  — the archive, every published post
- *   post.html  — a single post, chosen by the ?slug= query parameter
+ *   blogs.html      — the archive, every published post
+ *   blog/post.html  — a single post, shown at blog/<slug>
  *
  * Both read content/blog.json (edited via /admin/ → Blog) and content.json for
  * the shared footer. Helpers come from common.js.
@@ -126,8 +126,25 @@ const revealCards = function (list) {
   cards.forEach(card => observer.observe(card));
 }
 
+/** The slug in the address: blog/<slug> (or the older ?slug=, still accepted). */
+const slugFromURL = function () {
+  const match = /\/blog\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname);
+  const slug = new URLSearchParams(location.search).get("slug") || (match ? decodeURIComponent(match[1]) : "");
+  return postSlug({ slug });
+}
+
+/**
+ * The post page has <base href="../"> so its files load from the site root;
+ * that would send "#section" links to the home page, so point them back here.
+ */
+const keepHashLinksHere = function (root) {
+  root.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.setAttribute("href", location.pathname + location.search + link.getAttribute("href"));
+  });
+}
+
 const renderPost = function (blog) {
-  const slug = new URLSearchParams(location.search).get("slug");
+  const slug = slugFromURL();
   const posts = publishedPosts(blog);
   const post = posts.find(item => postSlug(item) === slug);
 
@@ -137,7 +154,7 @@ const renderPost = function (blog) {
       <p class="section-subtitle">404</p>
       <h1 class="h2 section-title">That post isn't here</h1>
       <p class="section-text">It may have been unpublished or the link is wrong.</p>
-      <p class="post-back"><a href="./blog.html" class="btn">Back to all posts</a></p>
+      <p class="post-back"><a href="./blogs" class="btn">Back to all posts</a></p>
     `);
     return;
   }
@@ -156,9 +173,9 @@ const renderPost = function (blog) {
 
   setHTML("[data-post]", `
     <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href="./index.html">Home</a>
+      <a href="./">Home</a>
       <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
-      <a href="./blog.html">Blogs</a>
+      <a href="./blogs">Blogs</a>
       <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
       <span aria-current="page">${esc(post.title)}</span>
     </nav>
@@ -185,6 +202,7 @@ const renderPost = function (blog) {
   bindShare();
   enhanceBody(post);
   renderToc();
+  keepHashLinksHere(document.querySelector("main"));
   renderRecent(posts, post);
 }
 
@@ -256,7 +274,7 @@ const renderToc = function () {
 
   // smooth scroll that clears the fixed header
   links.forEach(link => link.addEventListener("click", event => {
-    const target = document.getElementById(link.getAttribute("href").slice(1));
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
     if (!target) return;
     event.preventDefault();
     const header = document.querySelector("[data-header]");
@@ -267,7 +285,7 @@ const renderToc = function () {
   const setActive = () => {
     let current = headings[0];
     headings.forEach(heading => { if (heading.getBoundingClientRect().top < window.innerHeight * 0.3) current = heading; });
-    links.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`));
+    links.forEach(link => link.classList.toggle("active", link.hash === `#${current.id}`));
   };
 
   window.addEventListener("scroll", setActive, { passive: true });
@@ -290,7 +308,7 @@ const postNavHTML = function (posts, current) {
   if (!newer && !older) return "";
 
   const link = (post, direction) => post ? `
-    <a href="./post.html?slug=${encodeURIComponent(postSlug(post))}" class="post-nav-link is-${direction}">
+    <a href="${postURL(post)}" class="post-nav-link is-${direction}">
       <span class="post-nav-label">
         ${direction === "prev" ? `<ion-icon name="arrow-back" aria-hidden="true"></ion-icon> Older post` : `Newer post <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>`}
       </span>
@@ -312,7 +330,7 @@ const renderRecent = function (posts, current) {
   if (!recent || !others.length) return;
 
   setHTML("[data-post-aside-list]", others.map(post => {
-    const href = `./post.html?slug=${encodeURIComponent(postSlug(post))}`;
+    const href = postURL(post);
     const cover = post.cover
       ? `<figure class="recent-card-banner">
            <img src="${esc(assetPath(post.cover))}" width="160" height="120" loading="lazy" alt="" class="img-cover">

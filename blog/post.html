@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
+  <!-- posts live at blog/<slug>, so everything on this page resolves from the site root -->
+  <base href="../">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post — Kryz-Ian</title>
@@ -38,39 +40,39 @@
   <header class="header active" data-header>
     <div class="container">
 
-      <a href="./index.html" class="logo">Kryz-Ian</a>
+      <a href="./" class="logo">Kryz-Ian</a>
 
       <nav class="navbar" data-navbar>
-        <a href="./index.html" class="logo navbar-logo" data-nav-logo>Kryz-Ian</a>
+        <a href="./" class="logo navbar-logo" data-nav-logo>Kryz-Ian</a>
 
         <ul class="navbar-list">
 
           <li>
-            <a href="./index.html" class="navbar-link" data-nav-link>Home</a>
+            <a href="./" class="navbar-link" data-nav-link>Home</a>
           </li>
 
           <li>
-            <a href="./projects.html" class="navbar-link" data-nav-link>Projects</a>
+            <a href="./projects" class="navbar-link" data-nav-link>Projects</a>
           </li>
 
           <li>
-            <a href="./skills.html" class="navbar-link" data-nav-link>Skills</a>
+            <a href="./skills" class="navbar-link" data-nav-link>Skills</a>
           </li>
 
           <li>
-            <a href="./experience.html" class="navbar-link" data-nav-link>Work Experience</a>
+            <a href="./experience" class="navbar-link" data-nav-link>Work Experience</a>
           </li>
 
           <li>
-            <a href="./certifications.html" class="navbar-link" data-nav-link>Certifications</a>
+            <a href="./certifications" class="navbar-link" data-nav-link>Certifications</a>
           </li>
 
           <li data-blog-nav>
-            <a href="./blog.html" class="navbar-link active" aria-current="page" data-nav-link>Blogs</a>
+            <a href="./blogs" class="navbar-link active" aria-current="page" data-nav-link>Blogs</a>
           </li>
 
           <li>
-            <a href="./contact.html" class="navbar-link" data-nav-link>Contact</a>
+            <a href="./contact" class="navbar-link" data-nav-link>Contact</a>
           </li>
 
         </ul>
@@ -137,7 +139,7 @@
               <p class="section-text" data-cta-text>Have a project in mind or just want to say hello? I'd love to hear from you.</p>
             </div>
 
-            <a href="./contact.html" class="cta-btn">
+            <a href="./contact" class="cta-btn">
               <span data-cta-button>Contact Me</span>
               <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
             </a>

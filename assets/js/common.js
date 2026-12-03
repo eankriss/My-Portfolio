@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Helpers shared by every page (index.html, blog.html, post.html).
+ * Helpers shared by every page (index.html, blogs.html, blog/post.html).
  *
  * Loaded before render.js / blog.js, so the names below are available to them.
  */
@@ -79,12 +79,20 @@ const loadJSON = function (url) {
 
 /** A post's slug, falling back to a slugified title. */
 const postSlug = function (post) {
-  if (post.slug) return String(post.slug).trim();
-
-  return String(post.title || '')
+  return String(post.slug || post.title || '')
+    .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+}
+
+/**
+ * A post's address: blog/<slug>. On the live site each post gets its own page
+ * there (built by scripts/build-site.mjs); locally, serve.json points those
+ * addresses at the blog/post.html template.
+ */
+const postURL = function (post) {
+  return `./blog/${encodeURIComponent(postSlug(post))}`;
 }
 
 /**
@@ -114,7 +122,7 @@ const readingTime = function (post) {
 
 /** Card markup for one post — used by the home page and the archive. */
 const blogCardHTML = function (post, featured) {
-  const href = `./post.html?slug=${encodeURIComponent(postSlug(post))}`;
+  const href = postURL(post);
   const cover = post.cover
     ? `<img src="${esc(assetPath(post.cover))}" width="1080" height="720" loading="lazy" alt="" class="img-cover">`
     : `<span class="post-card-placeholder" aria-hidden="true"><ion-icon name="newspaper-outline"></ion-icon></span>`;
@@ -155,7 +163,7 @@ const blogCardHTML = function (post, featured) {
 
 /**
  * hide a section that has nothing to show, plus every nav link to it
- * (the links point at the section's own page, e.g. "./projects.html")
+ * (the links point at the section's own page, e.g. "./projects")
  */
 
 const hideSection = function (id, page) {
@@ -164,7 +172,7 @@ const hideSection = function (id, page) {
 
   document.querySelectorAll("[data-nav-link]").forEach(link => {
     const href = link.getAttribute("href") || "";
-    if (href === `#${id}` || href.endsWith(`index.html#${id}`) || (page && href.endsWith(page))) {
+    if (href.endsWith(`#${id}`) || (page && href.endsWith(page))) {
       (link.closest("li") || link).remove();
     }
   });
@@ -173,10 +181,10 @@ const hideSection = function (id, page) {
 /** Sections (and their pages' nav links) that disappear when their list is emptied in the admin. */
 const hideEmptySections = function (content) {
   const sections = [
-    ["portfolio", content.projects, "projects.html"],
-    ["skills", content.skills, "skills.html"],
-    ["work-experience", content.experience, "experience.html"],
-    ["certificates", content.certificates, "certifications.html"],
+    ["portfolio", content.projects, "/projects"],
+    ["skills", content.skills, "/skills"],
+    ["work-experience", content.experience, "/experience"],
+    ["certificates", content.certificates, "/certifications"],
   ];
 
   sections.forEach(([id, data, page]) => {
@@ -877,7 +885,7 @@ const bindTestimonials = function (section) {
 
 const renderFooter = function (footer, socials) {
   setHTML("[data-copyright]", `
-    ${footer.copyright || ""} <a href="index.html" class="copyright-link">Kryz-Ian.</a>
+    ${footer.copyright || ""} <a href="./" class="copyright-link">Kryz-Ian.</a>
   `);
 
   setHTML("[data-social-list]", (socials || []).map(social => `
