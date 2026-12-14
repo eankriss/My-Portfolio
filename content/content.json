@@ -51,6 +51,14 @@
         ]
       },
       {
+        "title": "Solaire Online",
+        "image": "/assets/images/uploads/SO.webp",
+        "url": "https://games.solaireonline.com/",
+        "tags": [
+          "WordPress | Custom Theme | ACF | React | Tailwind"
+        ]
+      },
+      {
         "title": "FUNaloMAX",
         "image": "/assets/images/uploads/FMX.webp",
         "url": "https://games.funalomax.com/",
